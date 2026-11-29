@@ -1,0 +1,1999 @@
+{
+  "info": {
+    "name": "ToDo API — практика 3 (CRUD и Pydantic)",
+    "description": "Запустить сервер заново, затем Run collection в порядке запросов. Тестовые задачи удаляются в конце. Не запускать одновременно с другими проверками.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "id1",
+      "value": ""
+    },
+    {
+      "key": "id2",
+      "value": ""
+    },
+    {
+      "key": "id3",
+      "value": ""
+    },
+    {
+      "key": "id4",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Информация об API [200]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "const checks = {\"contact.name\": \"Фан Иван Андреевич\", \"message\": \"Привет, студент!\"};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/"
+      }
+    },
+    {
+      "name": "02 Исходные задачи [200]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "const checks = {\"count\": 4, \"tasks\": {\"$len\": 4}};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/tasks"
+      }
+    },
+    {
+      "name": "03 Квадрант Q1 [200]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "const checks = {\"count\": 1, \"tasks.0.quadrant\": \"Q1\"};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/tasks/quadrant/Q1"
+      }
+    },
+    {
+      "name": "04 Квадрант Q2 [200]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "const checks = {\"count\": 1, \"tasks.0.quadrant\": \"Q2\"};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/tasks/quadrant/Q2"
+      }
+    },
+    {
+      "name": "05 Квадрант Q3 [200]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "const checks = {\"count\": 1, \"tasks.0.quadrant\": \"Q3\"};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/tasks/quadrant/Q3"
+      }
+    },
+    {
+      "name": "06 Квадрант Q4 [200]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "const checks = {\"count\": 1, \"tasks.0.quadrant\": \"Q4\"};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/tasks/quadrant/Q4"
+      }
+    },
+    {
+      "name": "07 Неверный квадрант [400]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "const data = pm.response.json();",
+              "const checks = {\"detail\": {\"$exists\": true}};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/tasks/quadrant/Q7"
+      }
+    },
+    {
+      "name": "08 Задача ID 1 [200]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "const checks = {\"id\": 1};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/tasks/1"
+      }
+    },
+    {
+      "name": "09 Задача ID 2 [200]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "const checks = {\"id\": 2};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/tasks/2"
+      }
+    },
+    {
+      "name": "10 Задача ID 3 [200]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "const checks = {\"id\": 3};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/tasks/3"
+      }
+    },
+    {
+      "name": "11 Задача ID 4 [200]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "const checks = {\"id\": 4};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/tasks/4"
+      }
+    },
+    {
+      "name": "12 Несуществующий ID [404]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+              "const data = pm.response.json();",
+              "const checks = {\"detail\": {\"$exists\": true}};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/tasks/999999"
+      }
+    },
+    {
+      "name": "13 Неверный тип ID [422]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
+              "const data = pm.response.json();",
+              "const checks = {\"detail\": {\"$exists\": true}};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/tasks/abc"
+      }
+    },
+    {
+      "name": "14 Статистика до изменений [200]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "const checks = {\"total_tasks\": 4, \"by_quadrant\": {\"Q1\": 1, \"Q2\": 1, \"Q3\": 1, \"Q4\": 1}, \"by_status\": {\"completed\": 1, \"pending\": 3}};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/stats"
+      }
+    },
+    {
+      "name": "15 Выполненные задачи [200]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "const checks = {\"count\": 1, \"tasks.0.completed\": true};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/tasks/status/completed"
+      }
+    },
+    {
+      "name": "16 Невыполненные задачи [200]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "const checks = {\"count\": 3, \"tasks.0.completed\": false, \"tasks.1.completed\": false, \"tasks.2.completed\": false};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/tasks/status/pending"
+      }
+    },
+    {
+      "name": "17 Неизвестный статус [404]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+              "const data = pm.response.json();",
+              "const checks = {\"detail\": {\"$exists\": true}};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/tasks/status/unknown"
+      }
+    },
+    {
+      "name": "18 Поиск: проект [200]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "const checks = {\"tasks.0.id\": 1};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/tasks/search?q=проект"
+      }
+    },
+    {
+      "name": "19 Поиск: сериал [200]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "const checks = {\"tasks.0.id\": 4};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/tasks/search?q=сериал"
+      }
+    },
+    {
+      "name": "20 Поиск: лекция [200]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "const checks = {\"tasks.0.id\": 3};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/tasks/search?q=лекция"
+      }
+    },
+    {
+      "name": "21 Поиск: ПРОЕКТ [200]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "const checks = {\"tasks.0.id\": 1};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/tasks/search?q=ПРОЕКТ"
+      }
+    },
+    {
+      "name": "22 Поиск: документацию [200]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "const checks = {\"tasks.0.id\": 1};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/tasks/search?q=документацию"
+      }
+    },
+    {
+      "name": "23 Короткий поиск [422]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
+              "const data = pm.response.json();",
+              "const checks = {\"detail\": {\"$exists\": true}};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/tasks/search?q=a"
+      }
+    },
+    {
+      "name": "24 Поиск без параметра [422]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
+              "const data = pm.response.json();",
+              "const checks = {\"detail\": {\"$exists\": true}};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/tasks/search"
+      }
+    },
+    {
+      "name": "25 Нет совпадений [404]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+              "const data = pm.response.json();",
+              "const checks = {\"detail\": {\"$exists\": true}};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/tasks/search?q=неттакойзадачи123"
+      }
+    },
+    {
+      "name": "26 POST: нет обязательных полей [422]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
+              "const data = pm.response.json();",
+              "const checks = {\"detail\": {\"$exists\": true}};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/tasks/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"Забыли название\",\n  \"quadrant\": \"Q1\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "27 POST: Пустое название [422]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
+              "const data = pm.response.json();",
+              "const checks = {\"detail\": {\"$exists\": true}};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/tasks/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"\",\n  \"is_important\": true,\n  \"is_urgent\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "28 POST: Один символ [422]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
+              "const data = pm.response.json();",
+              "const checks = {\"detail\": {\"$exists\": true}};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/tasks/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Я\",\n  \"is_important\": true,\n  \"is_urgent\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "29 POST: Название 101 символ [422]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
+              "const data = pm.response.json();",
+              "const checks = {\"detail\": {\"$exists\": true}};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/tasks/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"ААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААА\",\n  \"is_important\": true,\n  \"is_urgent\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "30 POST: неверный тип важности [422]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
+              "const data = pm.response.json();",
+              "const checks = {\"detail\": {\"$exists\": true}};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/tasks/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Учебная задача\",\n  \"is_important\": \"не bool\",\n  \"is_urgent\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "31 POST: описание 501 символ [422]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
+              "const data = pm.response.json();",
+              "const checks = {\"detail\": {\"$exists\": true}};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/tasks/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Учебная задача\",\n  \"is_important\": true,\n  \"is_urgent\": false,\n  \"description\": \"ААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААА\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "32 POST: создать Q1 без description [201]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "const data = pm.response.json();",
+              "const checks = {\"title\": \"Практика 3 — тест Q1\", \"quadrant\": \"Q1\", \"completed\": false, \"is_important\": true, \"is_urgent\": true, \"completed_at\": null, \"created_at\": {\"$exists\": true}, \"description\": null};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}",
+              "if (pm.response.code === 201) pm.collectionVariables.set(\"id1\", String(data.id));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/tasks/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Практика 3 — тест Q1\",\n  \"is_important\": true,\n  \"is_urgent\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "33 GET: созданная задача Q1 [200]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "const checks = {\"id\": \"{{id1}}\", \"quadrant\": \"Q1\"};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/tasks/{{id1}}"
+      }
+    },
+    {
+      "name": "34 POST: создать Q2 [201]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "const data = pm.response.json();",
+              "const checks = {\"title\": \"Сделать практическую 2\", \"quadrant\": \"Q2\", \"completed\": false, \"is_important\": true, \"is_urgent\": false, \"completed_at\": null, \"created_at\": {\"$exists\": true}};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}",
+              "if (pm.response.code === 201) pm.collectionVariables.set(\"id2\", String(data.id));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/tasks/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Сделать практическую 2\",\n  \"is_important\": \"True\",\n  \"is_urgent\": \"False\",\n  \"description\": \"Реализовать CRUD\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "35 GET: созданная задача Q2 [200]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "const checks = {\"id\": \"{{id2}}\", \"quadrant\": \"Q2\"};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/tasks/{{id2}}"
+      }
+    },
+    {
+      "name": "36 POST: создать Q3 [201]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "const data = pm.response.json();",
+              "const checks = {\"title\": \"Практика 3 — тест Q3\", \"quadrant\": \"Q3\", \"completed\": false, \"is_important\": false, \"is_urgent\": true, \"completed_at\": null, \"created_at\": {\"$exists\": true}, \"description\": null};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}",
+              "if (pm.response.code === 201) pm.collectionVariables.set(\"id3\", String(data.id));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/tasks/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Практика 3 — тест Q3\",\n  \"is_important\": false,\n  \"is_urgent\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "37 GET: созданная задача Q3 [200]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "const checks = {\"id\": \"{{id3}}\", \"quadrant\": \"Q3\"};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/tasks/{{id3}}"
+      }
+    },
+    {
+      "name": "38 POST: создать Q4 с лишними полями [201]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "const data = pm.response.json();",
+              "const checks = {\"title\": \"Практика 3 — тест Q4\", \"quadrant\": \"Q4\", \"completed\": false, \"is_important\": false, \"is_urgent\": false, \"completed_at\": null, \"created_at\": {\"$exists\": true}, \"description\": null, \"wrong_field\": {\"$absent\": true}};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}",
+              "if (pm.response.code === 201) pm.collectionVariables.set(\"id4\", String(data.id));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/tasks/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Практика 3 — тест Q4\",\n  \"is_important\": false,\n  \"is_urgent\": false,\n  \"wrong_field\": 123,\n  \"quadrant\": \"Q1\",\n  \"id\": 999999,\n  \"completed\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "39 GET: созданная задача Q4 [200]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "const checks = {\"id\": \"{{id4}}\", \"quadrant\": \"Q4\"};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/tasks/{{id4}}"
+      }
+    },
+    {
+      "name": "40 Все созданные задачи [200]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "const checks = {\"count\": 8, \"tasks\": {\"$len\": 8}};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/tasks"
+      }
+    },
+    {
+      "name": "41 Статистика после создания [200]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "const checks = {\"total_tasks\": 8, \"by_quadrant\": {\"Q1\": 2, \"Q2\": 2, \"Q3\": 2, \"Q4\": 2}, \"by_status\": {\"completed\": 1, \"pending\": 7}};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/stats"
+      }
+    },
+    {
+      "name": "42 PUT: изменение названия и квадранта [200]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "const checks = {\"title\": \"Обновлённая задача\", \"description\": \"Реализовать CRUD\", \"quadrant\": \"Q3\", \"is_important\": false, \"is_urgent\": true};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/tasks/{{id2}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Обновлённая задача\",\n  \"is_important\": false,\n  \"is_urgent\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "43 PUT: слишком короткий title [422]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
+              "const data = pm.response.json();",
+              "const checks = {\"detail\": {\"$exists\": true}};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/tasks/{{id2}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"а\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "44 PUT: null для обязательного поля [422]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
+              "const data = pm.response.json();",
+              "const checks = {\"detail\": {\"$exists\": true}};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/tasks/{{id2}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"is_important\": null\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "45 PUT: неизвестный ID [404]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+              "const data = pm.response.json();",
+              "const checks = {\"detail\": {\"$exists\": true}};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/tasks/999999",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Новая задача\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "46 Проверка после ошибочного PUT [200]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "const checks = {\"title\": \"Обновлённая задача\", \"quadrant\": \"Q3\"};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/tasks/{{id2}}"
+      }
+    },
+    {
+      "name": "47 PATCH: завершение задачи [200]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "const checks = {\"completed\": true, \"completed_at\": {\"$exists\": true}, \"quadrant\": \"Q3\"};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": "{{base_url}}/api/v1/tasks/{{id2}}/complete"
+      }
+    },
+    {
+      "name": "48 PATCH: неизвестный ID [404]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+              "const data = pm.response.json();",
+              "const checks = {\"detail\": {\"$exists\": true}};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": "{{base_url}}/api/v1/tasks/999999/complete"
+      }
+    },
+    {
+      "name": "49 Статистика после PUT и PATCH [200]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "const checks = {\"total_tasks\": 8, \"by_quadrant\": {\"Q1\": 2, \"Q2\": 1, \"Q3\": 3, \"Q4\": 2}, \"by_status\": {\"completed\": 2, \"pending\": 6}};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/stats"
+      }
+    },
+    {
+      "name": "50 PUT: очистить описание и вернуть в работу [200]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "const checks = {\"completed\": false, \"completed_at\": null, \"description\": null, \"quadrant\": \"Q3\"};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/tasks/{{id2}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": null,\n  \"completed\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "51 DELETE: тестовая задача Q1 [204]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
+              "pm.test(\"Пустое тело 204\", () => pm.expect(pm.response.text()).to.eql(\"\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{base_url}}/api/v1/tasks/{{id1}}"
+      }
+    },
+    {
+      "name": "52 DELETE: тестовая задача Q2 [204]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
+              "pm.test(\"Пустое тело 204\", () => pm.expect(pm.response.text()).to.eql(\"\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{base_url}}/api/v1/tasks/{{id2}}"
+      }
+    },
+    {
+      "name": "53 DELETE: тестовая задача Q3 [204]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
+              "pm.test(\"Пустое тело 204\", () => pm.expect(pm.response.text()).to.eql(\"\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{base_url}}/api/v1/tasks/{{id3}}"
+      }
+    },
+    {
+      "name": "54 DELETE: тестовая задача Q4 [204]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
+              "pm.test(\"Пустое тело 204\", () => pm.expect(pm.response.text()).to.eql(\"\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{base_url}}/api/v1/tasks/{{id4}}"
+      }
+    },
+    {
+      "name": "55 GET: удалённая задача [404]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+              "const data = pm.response.json();",
+              "const checks = {\"detail\": {\"$exists\": true}};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/tasks/{{id2}}"
+      }
+    },
+    {
+      "name": "56 DELETE: повторное удаление [404]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+              "const data = pm.response.json();",
+              "const checks = {\"detail\": {\"$exists\": true}};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{base_url}}/api/v1/tasks/{{id2}}"
+      }
+    },
+    {
+      "name": "57 Итоговый список [200]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "const checks = {\"count\": 4, \"tasks\": {\"$len\": 4}};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/tasks"
+      }
+    },
+    {
+      "name": "58 Итоговая статистика [200]",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "const checks = {\"total_tasks\": 4, \"by_quadrant\": {\"Q1\": 1, \"Q2\": 1, \"Q3\": 1, \"Q4\": 1}, \"by_status\": {\"completed\": 1, \"pending\": 3}};",
+              "for (const [key, wanted] of Object.entries(checks)) {",
+              "  const actual = key.split('.').reduce((obj, k) => obj == null ? undefined : obj[k], data);",
+              "  pm.test(key, () => {",
+              "    if (wanted && wanted.$exists) pm.expect(actual).to.not.be.oneOf([null, undefined]);",
+              "    else if (wanted && wanted.$absent) pm.expect(actual).to.be.undefined;",
+              "    else if (wanted && wanted.$len !== undefined) pm.expect(actual).to.have.lengthOf(wanted.$len);",
+              "    else if (typeof wanted === 'string' && wanted.startsWith('{{')) pm.expect(actual).to.eql(Number(pm.collectionVariables.get(wanted.slice(2,-2))));",
+              "    else pm.expect(actual).to.deep.eql(wanted);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/stats"
+      }
+    }
+  ]
+}

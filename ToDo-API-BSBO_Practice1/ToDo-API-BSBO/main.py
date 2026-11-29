@@ -1,6 +1,6 @@
-"""ToDo API — часть 2. Подключение маршрутов."""
+"""ToDo API — часть 3. CRUD и валидация."""
 from fastapi import FastAPI
-from routers import tasks
+from routers import tasks, stats
 
 app = FastAPI(
     title="ToDo лист API",
@@ -9,7 +9,8 @@ app = FastAPI(
     contact={"name": "Фан Иван Андреевич"},
 )
 
-app.include_router(tasks.router)
+app.include_router(tasks.router, prefix="/api/v1")
+app.include_router(stats.router, prefix="/api/v1")
 
 
 @app.get("/")
@@ -24,7 +25,3 @@ async def welcome() -> dict:
     }
 
 
-@app.post("/tasks", tags=["tasks"])
-async def create_task(task: dict) -> dict:
-    """Учебный пример: принимает объект без проверки его полей и не сохраняет его."""
-    return {"message": "Запись успешно создана!", "task": task}

@@ -1,0 +1,840 @@
+[
+  {
+    "name": "Информация об API",
+    "method": "GET",
+    "path": "/",
+    "expected": 200,
+    "body": null,
+    "checks": {
+      "contact.name": "Фан Иван Андреевич",
+      "message": "Привет, студент!"
+    },
+    "save": null
+  },
+  {
+    "name": "Исходные задачи",
+    "method": "GET",
+    "path": "/api/v1/tasks",
+    "expected": 200,
+    "body": null,
+    "checks": {
+      "count": 4,
+      "tasks": {
+        "$len": 4
+      }
+    },
+    "save": null
+  },
+  {
+    "name": "Квадрант Q1",
+    "method": "GET",
+    "path": "/api/v1/tasks/quadrant/Q1",
+    "expected": 200,
+    "body": null,
+    "checks": {
+      "count": 1,
+      "tasks.0.quadrant": "Q1"
+    },
+    "save": null
+  },
+  {
+    "name": "Квадрант Q2",
+    "method": "GET",
+    "path": "/api/v1/tasks/quadrant/Q2",
+    "expected": 200,
+    "body": null,
+    "checks": {
+      "count": 1,
+      "tasks.0.quadrant": "Q2"
+    },
+    "save": null
+  },
+  {
+    "name": "Квадрант Q3",
+    "method": "GET",
+    "path": "/api/v1/tasks/quadrant/Q3",
+    "expected": 200,
+    "body": null,
+    "checks": {
+      "count": 1,
+      "tasks.0.quadrant": "Q3"
+    },
+    "save": null
+  },
+  {
+    "name": "Квадрант Q4",
+    "method": "GET",
+    "path": "/api/v1/tasks/quadrant/Q4",
+    "expected": 200,
+    "body": null,
+    "checks": {
+      "count": 1,
+      "tasks.0.quadrant": "Q4"
+    },
+    "save": null
+  },
+  {
+    "name": "Неверный квадрант",
+    "method": "GET",
+    "path": "/api/v1/tasks/quadrant/Q7",
+    "expected": 400,
+    "body": null,
+    "checks": {
+      "detail": {
+        "$exists": true
+      }
+    },
+    "save": null
+  },
+  {
+    "name": "Задача ID 1",
+    "method": "GET",
+    "path": "/api/v1/tasks/1",
+    "expected": 200,
+    "body": null,
+    "checks": {
+      "id": 1
+    },
+    "save": null
+  },
+  {
+    "name": "Задача ID 2",
+    "method": "GET",
+    "path": "/api/v1/tasks/2",
+    "expected": 200,
+    "body": null,
+    "checks": {
+      "id": 2
+    },
+    "save": null
+  },
+  {
+    "name": "Задача ID 3",
+    "method": "GET",
+    "path": "/api/v1/tasks/3",
+    "expected": 200,
+    "body": null,
+    "checks": {
+      "id": 3
+    },
+    "save": null
+  },
+  {
+    "name": "Задача ID 4",
+    "method": "GET",
+    "path": "/api/v1/tasks/4",
+    "expected": 200,
+    "body": null,
+    "checks": {
+      "id": 4
+    },
+    "save": null
+  },
+  {
+    "name": "Несуществующий ID",
+    "method": "GET",
+    "path": "/api/v1/tasks/999999",
+    "expected": 404,
+    "body": null,
+    "checks": {
+      "detail": {
+        "$exists": true
+      }
+    },
+    "save": null
+  },
+  {
+    "name": "Неверный тип ID",
+    "method": "GET",
+    "path": "/api/v1/tasks/abc",
+    "expected": 422,
+    "body": null,
+    "checks": {
+      "detail": {
+        "$exists": true
+      }
+    },
+    "save": null
+  },
+  {
+    "name": "Статистика до изменений",
+    "method": "GET",
+    "path": "/api/v1/stats",
+    "expected": 200,
+    "body": null,
+    "checks": {
+      "total_tasks": 4,
+      "by_quadrant": {
+        "Q1": 1,
+        "Q2": 1,
+        "Q3": 1,
+        "Q4": 1
+      },
+      "by_status": {
+        "completed": 1,
+        "pending": 3
+      }
+    },
+    "save": null
+  },
+  {
+    "name": "Выполненные задачи",
+    "method": "GET",
+    "path": "/api/v1/tasks/status/completed",
+    "expected": 200,
+    "body": null,
+    "checks": {
+      "count": 1,
+      "tasks.0.completed": true
+    },
+    "save": null
+  },
+  {
+    "name": "Невыполненные задачи",
+    "method": "GET",
+    "path": "/api/v1/tasks/status/pending",
+    "expected": 200,
+    "body": null,
+    "checks": {
+      "count": 3,
+      "tasks.0.completed": false,
+      "tasks.1.completed": false,
+      "tasks.2.completed": false
+    },
+    "save": null
+  },
+  {
+    "name": "Неизвестный статус",
+    "method": "GET",
+    "path": "/api/v1/tasks/status/unknown",
+    "expected": 404,
+    "body": null,
+    "checks": {
+      "detail": {
+        "$exists": true
+      }
+    },
+    "save": null
+  },
+  {
+    "name": "Поиск: проект",
+    "method": "GET",
+    "path": "/api/v1/tasks/search?q=проект",
+    "expected": 200,
+    "body": null,
+    "checks": {
+      "tasks.0.id": 1
+    },
+    "save": null
+  },
+  {
+    "name": "Поиск: сериал",
+    "method": "GET",
+    "path": "/api/v1/tasks/search?q=сериал",
+    "expected": 200,
+    "body": null,
+    "checks": {
+      "tasks.0.id": 4
+    },
+    "save": null
+  },
+  {
+    "name": "Поиск: лекция",
+    "method": "GET",
+    "path": "/api/v1/tasks/search?q=лекция",
+    "expected": 200,
+    "body": null,
+    "checks": {
+      "tasks.0.id": 3
+    },
+    "save": null
+  },
+  {
+    "name": "Поиск: ПРОЕКТ",
+    "method": "GET",
+    "path": "/api/v1/tasks/search?q=ПРОЕКТ",
+    "expected": 200,
+    "body": null,
+    "checks": {
+      "tasks.0.id": 1
+    },
+    "save": null
+  },
+  {
+    "name": "Поиск: документацию",
+    "method": "GET",
+    "path": "/api/v1/tasks/search?q=документацию",
+    "expected": 200,
+    "body": null,
+    "checks": {
+      "tasks.0.id": 1
+    },
+    "save": null
+  },
+  {
+    "name": "Короткий поиск",
+    "method": "GET",
+    "path": "/api/v1/tasks/search?q=a",
+    "expected": 422,
+    "body": null,
+    "checks": {
+      "detail": {
+        "$exists": true
+      }
+    },
+    "save": null
+  },
+  {
+    "name": "Поиск без параметра",
+    "method": "GET",
+    "path": "/api/v1/tasks/search",
+    "expected": 422,
+    "body": null,
+    "checks": {
+      "detail": {
+        "$exists": true
+      }
+    },
+    "save": null
+  },
+  {
+    "name": "Нет совпадений",
+    "method": "GET",
+    "path": "/api/v1/tasks/search?q=неттакойзадачи123",
+    "expected": 404,
+    "body": null,
+    "checks": {
+      "detail": {
+        "$exists": true
+      }
+    },
+    "save": null
+  },
+  {
+    "name": "POST: нет обязательных полей",
+    "method": "POST",
+    "path": "/api/v1/tasks/",
+    "expected": 422,
+    "body": {
+      "description": "Забыли название",
+      "quadrant": "Q1"
+    },
+    "checks": {
+      "detail": {
+        "$exists": true
+      }
+    },
+    "save": null
+  },
+  {
+    "name": "POST: Пустое название",
+    "method": "POST",
+    "path": "/api/v1/tasks/",
+    "expected": 422,
+    "body": {
+      "title": "",
+      "is_important": true,
+      "is_urgent": false
+    },
+    "checks": {
+      "detail": {
+        "$exists": true
+      }
+    },
+    "save": null
+  },
+  {
+    "name": "POST: Один символ",
+    "method": "POST",
+    "path": "/api/v1/tasks/",
+    "expected": 422,
+    "body": {
+      "title": "Я",
+      "is_important": true,
+      "is_urgent": false
+    },
+    "checks": {
+      "detail": {
+        "$exists": true
+      }
+    },
+    "save": null
+  },
+  {
+    "name": "POST: Название 101 символ",
+    "method": "POST",
+    "path": "/api/v1/tasks/",
+    "expected": 422,
+    "body": {
+      "title": "ААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААА",
+      "is_important": true,
+      "is_urgent": false
+    },
+    "checks": {
+      "detail": {
+        "$exists": true
+      }
+    },
+    "save": null
+  },
+  {
+    "name": "POST: неверный тип важности",
+    "method": "POST",
+    "path": "/api/v1/tasks/",
+    "expected": 422,
+    "body": {
+      "title": "Учебная задача",
+      "is_important": "не bool",
+      "is_urgent": false
+    },
+    "checks": {
+      "detail": {
+        "$exists": true
+      }
+    },
+    "save": null
+  },
+  {
+    "name": "POST: описание 501 символ",
+    "method": "POST",
+    "path": "/api/v1/tasks/",
+    "expected": 422,
+    "body": {
+      "title": "Учебная задача",
+      "is_important": true,
+      "is_urgent": false,
+      "description": "ААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААААА"
+    },
+    "checks": {
+      "detail": {
+        "$exists": true
+      }
+    },
+    "save": null
+  },
+  {
+    "name": "POST: создать Q1 без description",
+    "method": "POST",
+    "path": "/api/v1/tasks/",
+    "expected": 201,
+    "body": {
+      "title": "Практика 3 — тест Q1",
+      "is_important": true,
+      "is_urgent": true
+    },
+    "checks": {
+      "title": "Практика 3 — тест Q1",
+      "quadrant": "Q1",
+      "completed": false,
+      "is_important": true,
+      "is_urgent": true,
+      "completed_at": null,
+      "created_at": {
+        "$exists": true
+      },
+      "description": null
+    },
+    "save": "id1"
+  },
+  {
+    "name": "GET: созданная задача Q1",
+    "method": "GET",
+    "path": "/api/v1/tasks/{{id1}}",
+    "expected": 200,
+    "body": null,
+    "checks": {
+      "id": "{{id1}}",
+      "quadrant": "Q1"
+    },
+    "save": null
+  },
+  {
+    "name": "POST: создать Q2",
+    "method": "POST",
+    "path": "/api/v1/tasks/",
+    "expected": 201,
+    "body": {
+      "title": "Сделать практическую 2",
+      "is_important": "True",
+      "is_urgent": "False",
+      "description": "Реализовать CRUD"
+    },
+    "checks": {
+      "title": "Сделать практическую 2",
+      "quadrant": "Q2",
+      "completed": false,
+      "is_important": true,
+      "is_urgent": false,
+      "completed_at": null,
+      "created_at": {
+        "$exists": true
+      }
+    },
+    "save": "id2"
+  },
+  {
+    "name": "GET: созданная задача Q2",
+    "method": "GET",
+    "path": "/api/v1/tasks/{{id2}}",
+    "expected": 200,
+    "body": null,
+    "checks": {
+      "id": "{{id2}}",
+      "quadrant": "Q2"
+    },
+    "save": null
+  },
+  {
+    "name": "POST: создать Q3",
+    "method": "POST",
+    "path": "/api/v1/tasks/",
+    "expected": 201,
+    "body": {
+      "title": "Практика 3 — тест Q3",
+      "is_important": false,
+      "is_urgent": true
+    },
+    "checks": {
+      "title": "Практика 3 — тест Q3",
+      "quadrant": "Q3",
+      "completed": false,
+      "is_important": false,
+      "is_urgent": true,
+      "completed_at": null,
+      "created_at": {
+        "$exists": true
+      },
+      "description": null
+    },
+    "save": "id3"
+  },
+  {
+    "name": "GET: созданная задача Q3",
+    "method": "GET",
+    "path": "/api/v1/tasks/{{id3}}",
+    "expected": 200,
+    "body": null,
+    "checks": {
+      "id": "{{id3}}",
+      "quadrant": "Q3"
+    },
+    "save": null
+  },
+  {
+    "name": "POST: создать Q4 с лишними полями",
+    "method": "POST",
+    "path": "/api/v1/tasks/",
+    "expected": 201,
+    "body": {
+      "title": "Практика 3 — тест Q4",
+      "is_important": false,
+      "is_urgent": false,
+      "wrong_field": 123,
+      "quadrant": "Q1",
+      "id": 999999,
+      "completed": true
+    },
+    "checks": {
+      "title": "Практика 3 — тест Q4",
+      "quadrant": "Q4",
+      "completed": false,
+      "is_important": false,
+      "is_urgent": false,
+      "completed_at": null,
+      "created_at": {
+        "$exists": true
+      },
+      "description": null,
+      "wrong_field": {
+        "$absent": true
+      }
+    },
+    "save": "id4"
+  },
+  {
+    "name": "GET: созданная задача Q4",
+    "method": "GET",
+    "path": "/api/v1/tasks/{{id4}}",
+    "expected": 200,
+    "body": null,
+    "checks": {
+      "id": "{{id4}}",
+      "quadrant": "Q4"
+    },
+    "save": null
+  },
+  {
+    "name": "Все созданные задачи",
+    "method": "GET",
+    "path": "/api/v1/tasks",
+    "expected": 200,
+    "body": null,
+    "checks": {
+      "count": 8,
+      "tasks": {
+        "$len": 8
+      }
+    },
+    "save": null
+  },
+  {
+    "name": "Статистика после создания",
+    "method": "GET",
+    "path": "/api/v1/stats",
+    "expected": 200,
+    "body": null,
+    "checks": {
+      "total_tasks": 8,
+      "by_quadrant": {
+        "Q1": 2,
+        "Q2": 2,
+        "Q3": 2,
+        "Q4": 2
+      },
+      "by_status": {
+        "completed": 1,
+        "pending": 7
+      }
+    },
+    "save": null
+  },
+  {
+    "name": "PUT: изменение названия и квадранта",
+    "method": "PUT",
+    "path": "/api/v1/tasks/{{id2}}",
+    "expected": 200,
+    "body": {
+      "title": "Обновлённая задача",
+      "is_important": false,
+      "is_urgent": true
+    },
+    "checks": {
+      "title": "Обновлённая задача",
+      "description": "Реализовать CRUD",
+      "quadrant": "Q3",
+      "is_important": false,
+      "is_urgent": true
+    },
+    "save": null
+  },
+  {
+    "name": "PUT: слишком короткий title",
+    "method": "PUT",
+    "path": "/api/v1/tasks/{{id2}}",
+    "expected": 422,
+    "body": {
+      "title": "а"
+    },
+    "checks": {
+      "detail": {
+        "$exists": true
+      }
+    },
+    "save": null
+  },
+  {
+    "name": "PUT: null для обязательного поля",
+    "method": "PUT",
+    "path": "/api/v1/tasks/{{id2}}",
+    "expected": 422,
+    "body": {
+      "is_important": null
+    },
+    "checks": {
+      "detail": {
+        "$exists": true
+      }
+    },
+    "save": null
+  },
+  {
+    "name": "PUT: неизвестный ID",
+    "method": "PUT",
+    "path": "/api/v1/tasks/999999",
+    "expected": 404,
+    "body": {
+      "title": "Новая задача"
+    },
+    "checks": {
+      "detail": {
+        "$exists": true
+      }
+    },
+    "save": null
+  },
+  {
+    "name": "Проверка после ошибочного PUT",
+    "method": "GET",
+    "path": "/api/v1/tasks/{{id2}}",
+    "expected": 200,
+    "body": null,
+    "checks": {
+      "title": "Обновлённая задача",
+      "quadrant": "Q3"
+    },
+    "save": null
+  },
+  {
+    "name": "PATCH: завершение задачи",
+    "method": "PATCH",
+    "path": "/api/v1/tasks/{{id2}}/complete",
+    "expected": 200,
+    "body": null,
+    "checks": {
+      "completed": true,
+      "completed_at": {
+        "$exists": true
+      },
+      "quadrant": "Q3"
+    },
+    "save": null
+  },
+  {
+    "name": "PATCH: неизвестный ID",
+    "method": "PATCH",
+    "path": "/api/v1/tasks/999999/complete",
+    "expected": 404,
+    "body": null,
+    "checks": {
+      "detail": {
+        "$exists": true
+      }
+    },
+    "save": null
+  },
+  {
+    "name": "Статистика после PUT и PATCH",
+    "method": "GET",
+    "path": "/api/v1/stats",
+    "expected": 200,
+    "body": null,
+    "checks": {
+      "total_tasks": 8,
+      "by_quadrant": {
+        "Q1": 2,
+        "Q2": 1,
+        "Q3": 3,
+        "Q4": 2
+      },
+      "by_status": {
+        "completed": 2,
+        "pending": 6
+      }
+    },
+    "save": null
+  },
+  {
+    "name": "PUT: очистить описание и вернуть в работу",
+    "method": "PUT",
+    "path": "/api/v1/tasks/{{id2}}",
+    "expected": 200,
+    "body": {
+      "description": null,
+      "completed": false
+    },
+    "checks": {
+      "completed": false,
+      "completed_at": null,
+      "description": null,
+      "quadrant": "Q3"
+    },
+    "save": null
+  },
+  {
+    "name": "DELETE: тестовая задача Q1",
+    "method": "DELETE",
+    "path": "/api/v1/tasks/{{id1}}",
+    "expected": 204,
+    "body": null,
+    "checks": {},
+    "save": null
+  },
+  {
+    "name": "DELETE: тестовая задача Q2",
+    "method": "DELETE",
+    "path": "/api/v1/tasks/{{id2}}",
+    "expected": 204,
+    "body": null,
+    "checks": {},
+    "save": null
+  },
+  {
+    "name": "DELETE: тестовая задача Q3",
+    "method": "DELETE",
+    "path": "/api/v1/tasks/{{id3}}",
+    "expected": 204,
+    "body": null,
+    "checks": {},
+    "save": null
+  },
+  {
+    "name": "DELETE: тестовая задача Q4",
+    "method": "DELETE",
+    "path": "/api/v1/tasks/{{id4}}",
+    "expected": 204,
+    "body": null,
+    "checks": {},
+    "save": null
+  },
+  {
+    "name": "GET: удалённая задача",
+    "method": "GET",
+    "path": "/api/v1/tasks/{{id2}}",
+    "expected": 404,
+    "body": null,
+    "checks": {
+      "detail": {
+        "$exists": true
+      }
+    },
+    "save": null
+  },
+  {
+    "name": "DELETE: повторное удаление",
+    "method": "DELETE",
+    "path": "/api/v1/tasks/{{id2}}",
+    "expected": 404,
+    "body": null,
+    "checks": {
+      "detail": {
+        "$exists": true
+      }
+    },
+    "save": null
+  },
+  {
+    "name": "Итоговый список",
+    "method": "GET",
+    "path": "/api/v1/tasks",
+    "expected": 200,
+    "body": null,
+    "checks": {
+      "count": 4,
+      "tasks": {
+        "$len": 4
+      }
+    },
+    "save": null
+  },
+  {
+    "name": "Итоговая статистика",
+    "method": "GET",
+    "path": "/api/v1/stats",
+    "expected": 200,
+    "body": null,
+    "checks": {
+      "total_tasks": 4,
+      "by_quadrant": {
+        "Q1": 1,
+        "Q2": 1,
+        "Q3": 1,
+        "Q4": 1
+      },
+      "by_status": {
+        "completed": 1,
+        "pending": 3
+      }
+    },
+    "save": null
+  }
+]
