@@ -1,0 +1,344 @@
+[
+  {
+    "name": "Информация об API",
+    "url": "http://127.0.0.1:8000/",
+    "code": 200,
+    "expected": 200,
+    "passed": true,
+    "body": {
+      "title": "ToDo лист API",
+      "description": "API для управления задачами с использованием матрицы Эйзенхауэра",
+      "version": "1.0.0",
+      "contact": {
+        "name": "Фан Иван Андреевич"
+      }
+    }
+  },
+  {
+    "name": "Все задачи",
+    "url": "http://127.0.0.1:8000/tasks",
+    "code": 200,
+    "expected": 200,
+    "passed": true,
+    "body": {
+      "count": 4,
+      "tasks": [
+        {
+          "id": 1,
+          "title": "Сдать проект по FastAPI",
+          "description": "Завершить разработку API и написать документацию",
+          "is_important": true,
+          "is_urgent": true,
+          "quadrant": "Q1",
+          "completed": false,
+          "created_at": "2026-11-29T10:25:57.594582"
+        },
+        {
+          "id": 2,
+          "title": "Изучить SQLAlchemy",
+          "description": "Прочитать документацию и попробовать примеры",
+          "is_important": true,
+          "is_urgent": false,
+          "quadrant": "Q2",
+          "completed": false,
+          "created_at": "2026-11-29T10:25:57.594588"
+        },
+        {
+          "id": 3,
+          "title": "Сходить на лекцию",
+          "description": null,
+          "is_important": false,
+          "is_urgent": true,
+          "quadrant": "Q3",
+          "completed": false,
+          "created_at": "2026-11-29T10:25:57.594589"
+        },
+        {
+          "id": 4,
+          "title": "Посмотреть сериал",
+          "description": "Новый сезон любимого сериала",
+          "is_important": false,
+          "is_urgent": false,
+          "quadrant": "Q4",
+          "completed": true,
+          "created_at": "2026-11-29T10:25:57.594590"
+        }
+      ]
+    }
+  },
+  {
+    "name": "Квадрант Q1",
+    "url": "http://127.0.0.1:8000/tasks/quadrant/Q1",
+    "code": 200,
+    "expected": 200,
+    "passed": true,
+    "body": {
+      "quadrant": "Q1",
+      "count": 1,
+      "tasks": [
+        {
+          "id": 1,
+          "title": "Сдать проект по FastAPI",
+          "description": "Завершить разработку API и написать документацию",
+          "is_important": true,
+          "is_urgent": true,
+          "quadrant": "Q1",
+          "completed": false,
+          "created_at": "2026-11-29T10:25:57.594582"
+        }
+      ]
+    }
+  },
+  {
+    "name": "Статистика",
+    "url": "http://127.0.0.1:8000/tasks/stats",
+    "code": 200,
+    "expected": 200,
+    "passed": true,
+    "body": {
+      "total_tasks": 4,
+      "by_quadrant": {
+        "Q1": 1,
+        "Q2": 1,
+        "Q3": 1,
+        "Q4": 1
+      },
+      "by_status": {
+        "completed": 1,
+        "pending": 3
+      }
+    }
+  },
+  {
+    "name": "Выполненные задачи",
+    "url": "http://127.0.0.1:8000/tasks/status/completed",
+    "code": 200,
+    "expected": 200,
+    "passed": true,
+    "body": {
+      "status": "completed",
+      "count": 1,
+      "tasks": [
+        {
+          "id": 4,
+          "title": "Посмотреть сериал",
+          "description": "Новый сезон любимого сериала",
+          "is_important": false,
+          "is_urgent": false,
+          "quadrant": "Q4",
+          "completed": true,
+          "created_at": "2026-11-29T10:25:57.594590"
+        }
+      ]
+    }
+  },
+  {
+    "name": "Поиск по ключевому слову",
+    "url": "http://127.0.0.1:8000/tasks/search?q=проект",
+    "code": 200,
+    "expected": 200,
+    "passed": true,
+    "body": {
+      "query": "проект",
+      "count": 1,
+      "tasks": [
+        {
+          "id": 1,
+          "title": "Сдать проект по FastAPI",
+          "description": "Завершить разработку API и написать документацию",
+          "is_important": true,
+          "is_urgent": true,
+          "quadrant": "Q1",
+          "completed": false,
+          "created_at": "2026-11-29T10:25:57.594582"
+        }
+      ]
+    }
+  },
+  {
+    "name": "Задача по ID",
+    "url": "http://127.0.0.1:8000/tasks/1",
+    "code": 200,
+    "expected": 200,
+    "passed": true,
+    "body": {
+      "id": 1,
+      "title": "Сдать проект по FastAPI",
+      "description": "Завершить разработку API и написать документацию",
+      "is_important": true,
+      "is_urgent": true,
+      "quadrant": "Q1",
+      "completed": false,
+      "created_at": "2026-11-29T10:25:57.594582"
+    }
+  },
+  {
+    "name": "Неверный квадрант",
+    "url": "http://127.0.0.1:8000/tasks/quadrant/Q5",
+    "code": 400,
+    "expected": 400,
+    "passed": true,
+    "body": {
+      "detail": "Неверный квадрант. Используйте: Q1, Q2, Q3, Q4"
+    }
+  },
+  {
+    "name": "Неизвестный ID",
+    "url": "http://127.0.0.1:8000/tasks/999",
+    "code": 404,
+    "expected": 404,
+    "passed": true,
+    "body": {
+      "detail": "Задача не найдена"
+    }
+  },
+  {
+    "name": "Неизвестный статус",
+    "url": "http://127.0.0.1:8000/tasks/status/unknown",
+    "code": 404,
+    "expected": 404,
+    "passed": true,
+    "body": {
+      "detail": "Статус не найден. Используйте: completed, pending"
+    }
+  },
+  {
+    "name": "Короткий запрос",
+    "url": "http://127.0.0.1:8000/tasks/search?q=а",
+    "code": 400,
+    "expected": 400,
+    "passed": true,
+    "body": {
+      "detail": "Поисковый запрос должен содержать минимум 2 символа"
+    }
+  },
+  {
+    "name": "Поиск без совпадений",
+    "url": "http://127.0.0.1:8000/tasks/search?q=несуществующаязадача",
+    "code": 404,
+    "expected": 404,
+    "passed": true,
+    "body": {
+      "detail": "Задачи по запросу не найдены"
+    }
+  },
+  {
+    "name": "Невыполненные задачи",
+    "url": "http://127.0.0.1:8000/tasks/status/pending",
+    "code": 200,
+    "expected": 200,
+    "passed": true,
+    "body": {
+      "status": "pending",
+      "count": 3,
+      "tasks": [
+        {
+          "id": 1,
+          "title": "Сдать проект по FastAPI",
+          "description": "Завершить разработку API и написать документацию",
+          "is_important": true,
+          "is_urgent": true,
+          "quadrant": "Q1",
+          "completed": false,
+          "created_at": "2026-11-29T10:25:57.594582"
+        },
+        {
+          "id": 2,
+          "title": "Изучить SQLAlchemy",
+          "description": "Прочитать документацию и попробовать примеры",
+          "is_important": true,
+          "is_urgent": false,
+          "quadrant": "Q2",
+          "completed": false,
+          "created_at": "2026-11-29T10:25:57.594588"
+        },
+        {
+          "id": 3,
+          "title": "Сходить на лекцию",
+          "description": null,
+          "is_important": false,
+          "is_urgent": true,
+          "quadrant": "Q3",
+          "completed": false,
+          "created_at": "2026-11-29T10:25:57.594589"
+        }
+      ]
+    }
+  },
+  {
+    "name": "Поиск без учёта регистра",
+    "url": "http://127.0.0.1:8000/tasks/search?q=ПРОЕКТ",
+    "code": 200,
+    "expected": 200,
+    "passed": true,
+    "body": {
+      "query": "ПРОЕКТ",
+      "count": 1,
+      "tasks": [
+        {
+          "id": 1,
+          "title": "Сдать проект по FastAPI",
+          "description": "Завершить разработку API и написать документацию",
+          "is_important": true,
+          "is_urgent": true,
+          "quadrant": "Q1",
+          "completed": false,
+          "created_at": "2026-11-29T10:25:57.594582"
+        }
+      ]
+    }
+  },
+  {
+    "name": "Поиск по описанию",
+    "url": "http://127.0.0.1:8000/tasks/search?q=документацию",
+    "code": 200,
+    "expected": 200,
+    "passed": true,
+    "body": {
+      "query": "документацию",
+      "count": 2,
+      "tasks": [
+        {
+          "id": 1,
+          "title": "Сдать проект по FastAPI",
+          "description": "Завершить разработку API и написать документацию",
+          "is_important": true,
+          "is_urgent": true,
+          "quadrant": "Q1",
+          "completed": false,
+          "created_at": "2026-11-29T10:25:57.594582"
+        },
+        {
+          "id": 2,
+          "title": "Изучить SQLAlchemy",
+          "description": "Прочитать документацию и попробовать примеры",
+          "is_important": true,
+          "is_urgent": false,
+          "quadrant": "Q2",
+          "completed": false,
+          "created_at": "2026-11-29T10:25:57.594588"
+        }
+      ]
+    }
+  },
+  {
+    "name": "Некорректный тип ID",
+    "url": "http://127.0.0.1:8000/tasks/abc",
+    "code": 422,
+    "expected": 422,
+    "passed": true,
+    "body": {
+      "detail": [
+        {
+          "type": "int_parsing",
+          "loc": [
+            "path",
+            "task_id"
+          ],
+          "msg": "Input should be a valid integer, unable to parse string as an integer",
+          "input": "abc"
+        }
+      ]
+    }
+  }
+]

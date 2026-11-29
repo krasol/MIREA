@@ -1,0 +1,215 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>ToDo API — проверка</title><style>body{font:18px Arial,sans-serif;background:#eef2f7;color:#172437;margin:28px}h1{font-size:30px}section{background:white;border:1px solid #c9d4e2;border-radius:8px;padding:20px;margin:18px 0;max-width:1150px}h2{font-size:22px;margin:0 0 12px}.url{font:17px monospace;background:#e8f0fb;padding:10px;overflow-wrap:anywhere}.ok{color:#13733b;font-weight:bold}.bad{color:#ae2020;font-weight:bold}pre{font:16px/1.35 monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f7fa;padding:12px;margin-bottom:0}</style><h1>ToDo API — результаты HTTP-проверки</h1><p>Пройдено 16 из 16. Ответы получены от запущенного сервера.</p><section id="case1"><h2>1. Информация об API</h2><div class="url">GET http://127.0.0.1:8000/</div><p class="ok">HTTP 200 · ожидалось 200 · PASS</p><pre>{
+  &quot;title&quot;: &quot;ToDo лист API&quot;,
+  &quot;description&quot;: &quot;API для управления задачами с использованием матрицы Эйзенхауэра&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;contact&quot;: {
+    &quot;name&quot;: &quot;Фан Иван Андреевич&quot;
+  }
+}</pre></section><section id="case2"><h2>2. Все задачи</h2><div class="url">GET http://127.0.0.1:8000/tasks</div><p class="ok">HTTP 200 · ожидалось 200 · PASS</p><pre>{
+  &quot;count&quot;: 4,
+  &quot;tasks&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;title&quot;: &quot;Сдать проект по FastAPI&quot;,
+      &quot;description&quot;: &quot;Завершить разработку API и написать документацию&quot;,
+      &quot;is_important&quot;: true,
+      &quot;is_urgent&quot;: true,
+      &quot;quadrant&quot;: &quot;Q1&quot;,
+      &quot;completed&quot;: false,
+      &quot;created_at&quot;: &quot;2026-11-29T10:25:57.594582&quot;
+    },
+    {
+      &quot;id&quot;: 2,
+      &quot;title&quot;: &quot;Изучить SQLAlchemy&quot;,
+      &quot;description&quot;: &quot;Прочитать документацию и попробовать примеры&quot;,
+      &quot;is_important&quot;: true,
+      &quot;is_urgent&quot;: false,
+      &quot;quadrant&quot;: &quot;Q2&quot;,
+      &quot;completed&quot;: false,
+      &quot;created_at&quot;: &quot;2026-11-29T10:25:57.594588&quot;
+    },
+    {
+      &quot;id&quot;: 3,
+      &quot;title&quot;: &quot;Сходить на лекцию&quot;,
+      &quot;description&quot;: null,
+      &quot;is_important&quot;: false,
+      &quot;is_urgent&quot;: true,
+      &quot;quadrant&quot;: &quot;Q3&quot;,
+      &quot;completed&quot;: false,
+      &quot;created_at&quot;: &quot;2026-11-29T10:25:57.594589&quot;
+    },
+    {
+      &quot;id&quot;: 4,
+      &quot;title&quot;: &quot;Посмотреть сериал&quot;,
+      &quot;description&quot;: &quot;Новый сезон любимого сериала&quot;,
+      &quot;is_important&quot;: false,
+      &quot;is_urgent&quot;: false,
+      &quot;quadrant&quot;: &quot;Q4&quot;,
+      &quot;completed&quot;: true,
+      &quot;created_at&quot;: &quot;2026-11-29T10:25:57.594590&quot;
+    }
+  ]
+}</pre></section><section id="case3"><h2>3. Квадрант Q1</h2><div class="url">GET http://127.0.0.1:8000/tasks/quadrant/Q1</div><p class="ok">HTTP 200 · ожидалось 200 · PASS</p><pre>{
+  &quot;quadrant&quot;: &quot;Q1&quot;,
+  &quot;count&quot;: 1,
+  &quot;tasks&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;title&quot;: &quot;Сдать проект по FastAPI&quot;,
+      &quot;description&quot;: &quot;Завершить разработку API и написать документацию&quot;,
+      &quot;is_important&quot;: true,
+      &quot;is_urgent&quot;: true,
+      &quot;quadrant&quot;: &quot;Q1&quot;,
+      &quot;completed&quot;: false,
+      &quot;created_at&quot;: &quot;2026-11-29T10:25:57.594582&quot;
+    }
+  ]
+}</pre></section><section id="case4"><h2>4. Статистика</h2><div class="url">GET http://127.0.0.1:8000/tasks/stats</div><p class="ok">HTTP 200 · ожидалось 200 · PASS</p><pre>{
+  &quot;total_tasks&quot;: 4,
+  &quot;by_quadrant&quot;: {
+    &quot;Q1&quot;: 1,
+    &quot;Q2&quot;: 1,
+    &quot;Q3&quot;: 1,
+    &quot;Q4&quot;: 1
+  },
+  &quot;by_status&quot;: {
+    &quot;completed&quot;: 1,
+    &quot;pending&quot;: 3
+  }
+}</pre></section><section id="case5"><h2>5. Выполненные задачи</h2><div class="url">GET http://127.0.0.1:8000/tasks/status/completed</div><p class="ok">HTTP 200 · ожидалось 200 · PASS</p><pre>{
+  &quot;status&quot;: &quot;completed&quot;,
+  &quot;count&quot;: 1,
+  &quot;tasks&quot;: [
+    {
+      &quot;id&quot;: 4,
+      &quot;title&quot;: &quot;Посмотреть сериал&quot;,
+      &quot;description&quot;: &quot;Новый сезон любимого сериала&quot;,
+      &quot;is_important&quot;: false,
+      &quot;is_urgent&quot;: false,
+      &quot;quadrant&quot;: &quot;Q4&quot;,
+      &quot;completed&quot;: true,
+      &quot;created_at&quot;: &quot;2026-11-29T10:25:57.594590&quot;
+    }
+  ]
+}</pre></section><section id="case6"><h2>6. Поиск по ключевому слову</h2><div class="url">GET http://127.0.0.1:8000/tasks/search?q=проект</div><p class="ok">HTTP 200 · ожидалось 200 · PASS</p><pre>{
+  &quot;query&quot;: &quot;проект&quot;,
+  &quot;count&quot;: 1,
+  &quot;tasks&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;title&quot;: &quot;Сдать проект по FastAPI&quot;,
+      &quot;description&quot;: &quot;Завершить разработку API и написать документацию&quot;,
+      &quot;is_important&quot;: true,
+      &quot;is_urgent&quot;: true,
+      &quot;quadrant&quot;: &quot;Q1&quot;,
+      &quot;completed&quot;: false,
+      &quot;created_at&quot;: &quot;2026-11-29T10:25:57.594582&quot;
+    }
+  ]
+}</pre></section><section id="case7"><h2>7. Задача по ID</h2><div class="url">GET http://127.0.0.1:8000/tasks/1</div><p class="ok">HTTP 200 · ожидалось 200 · PASS</p><pre>{
+  &quot;id&quot;: 1,
+  &quot;title&quot;: &quot;Сдать проект по FastAPI&quot;,
+  &quot;description&quot;: &quot;Завершить разработку API и написать документацию&quot;,
+  &quot;is_important&quot;: true,
+  &quot;is_urgent&quot;: true,
+  &quot;quadrant&quot;: &quot;Q1&quot;,
+  &quot;completed&quot;: false,
+  &quot;created_at&quot;: &quot;2026-11-29T10:25:57.594582&quot;
+}</pre></section><section id="case8"><h2>8. Неверный квадрант</h2><div class="url">GET http://127.0.0.1:8000/tasks/quadrant/Q5</div><p class="ok">HTTP 400 · ожидалось 400 · PASS</p><pre>{
+  &quot;detail&quot;: &quot;Неверный квадрант. Используйте: Q1, Q2, Q3, Q4&quot;
+}</pre></section><section id="case9"><h2>9. Неизвестный ID</h2><div class="url">GET http://127.0.0.1:8000/tasks/999</div><p class="ok">HTTP 404 · ожидалось 404 · PASS</p><pre>{
+  &quot;detail&quot;: &quot;Задача не найдена&quot;
+}</pre></section><section id="case10"><h2>10. Неизвестный статус</h2><div class="url">GET http://127.0.0.1:8000/tasks/status/unknown</div><p class="ok">HTTP 404 · ожидалось 404 · PASS</p><pre>{
+  &quot;detail&quot;: &quot;Статус не найден. Используйте: completed, pending&quot;
+}</pre></section><section id="case11"><h2>11. Короткий запрос</h2><div class="url">GET http://127.0.0.1:8000/tasks/search?q=а</div><p class="ok">HTTP 400 · ожидалось 400 · PASS</p><pre>{
+  &quot;detail&quot;: &quot;Поисковый запрос должен содержать минимум 2 символа&quot;
+}</pre></section><section id="case12"><h2>12. Поиск без совпадений</h2><div class="url">GET http://127.0.0.1:8000/tasks/search?q=несуществующаязадача</div><p class="ok">HTTP 404 · ожидалось 404 · PASS</p><pre>{
+  &quot;detail&quot;: &quot;Задачи по запросу не найдены&quot;
+}</pre></section><section id="case13"><h2>13. Невыполненные задачи</h2><div class="url">GET http://127.0.0.1:8000/tasks/status/pending</div><p class="ok">HTTP 200 · ожидалось 200 · PASS</p><pre>{
+  &quot;status&quot;: &quot;pending&quot;,
+  &quot;count&quot;: 3,
+  &quot;tasks&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;title&quot;: &quot;Сдать проект по FastAPI&quot;,
+      &quot;description&quot;: &quot;Завершить разработку API и написать документацию&quot;,
+      &quot;is_important&quot;: true,
+      &quot;is_urgent&quot;: true,
+      &quot;quadrant&quot;: &quot;Q1&quot;,
+      &quot;completed&quot;: false,
+      &quot;created_at&quot;: &quot;2026-11-29T10:25:57.594582&quot;
+    },
+    {
+      &quot;id&quot;: 2,
+      &quot;title&quot;: &quot;Изучить SQLAlchemy&quot;,
+      &quot;description&quot;: &quot;Прочитать документацию и попробовать примеры&quot;,
+      &quot;is_important&quot;: true,
+      &quot;is_urgent&quot;: false,
+      &quot;quadrant&quot;: &quot;Q2&quot;,
+      &quot;completed&quot;: false,
+      &quot;created_at&quot;: &quot;2026-11-29T10:25:57.594588&quot;
+    },
+    {
+      &quot;id&quot;: 3,
+      &quot;title&quot;: &quot;Сходить на лекцию&quot;,
+      &quot;description&quot;: null,
+      &quot;is_important&quot;: false,
+      &quot;is_urgent&quot;: true,
+      &quot;quadrant&quot;: &quot;Q3&quot;,
+      &quot;completed&quot;: false,
+      &quot;created_at&quot;: &quot;2026-11-29T10:25:57.594589&quot;
+    }
+  ]
+}</pre></section><section id="case14"><h2>14. Поиск без учёта регистра</h2><div class="url">GET http://127.0.0.1:8000/tasks/search?q=ПРОЕКТ</div><p class="ok">HTTP 200 · ожидалось 200 · PASS</p><pre>{
+  &quot;query&quot;: &quot;ПРОЕКТ&quot;,
+  &quot;count&quot;: 1,
+  &quot;tasks&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;title&quot;: &quot;Сдать проект по FastAPI&quot;,
+      &quot;description&quot;: &quot;Завершить разработку API и написать документацию&quot;,
+      &quot;is_important&quot;: true,
+      &quot;is_urgent&quot;: true,
+      &quot;quadrant&quot;: &quot;Q1&quot;,
+      &quot;completed&quot;: false,
+      &quot;created_at&quot;: &quot;2026-11-29T10:25:57.594582&quot;
+    }
+  ]
+}</pre></section><section id="case15"><h2>15. Поиск по описанию</h2><div class="url">GET http://127.0.0.1:8000/tasks/search?q=документацию</div><p class="ok">HTTP 200 · ожидалось 200 · PASS</p><pre>{
+  &quot;query&quot;: &quot;документацию&quot;,
+  &quot;count&quot;: 2,
+  &quot;tasks&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;title&quot;: &quot;Сдать проект по FastAPI&quot;,
+      &quot;description&quot;: &quot;Завершить разработку API и написать документацию&quot;,
+      &quot;is_important&quot;: true,
+      &quot;is_urgent&quot;: true,
+      &quot;quadrant&quot;: &quot;Q1&quot;,
+      &quot;completed&quot;: false,
+      &quot;created_at&quot;: &quot;2026-11-29T10:25:57.594582&quot;
+    },
+    {
+      &quot;id&quot;: 2,
+      &quot;title&quot;: &quot;Изучить SQLAlchemy&quot;,
+      &quot;description&quot;: &quot;Прочитать документацию и попробовать примеры&quot;,
+      &quot;is_important&quot;: true,
+      &quot;is_urgent&quot;: false,
+      &quot;quadrant&quot;: &quot;Q2&quot;,
+      &quot;completed&quot;: false,
+      &quot;created_at&quot;: &quot;2026-11-29T10:25:57.594588&quot;
+    }
+  ]
+}</pre></section><section id="case16"><h2>16. Некорректный тип ID</h2><div class="url">GET http://127.0.0.1:8000/tasks/abc</div><p class="ok">HTTP 422 · ожидалось 422 · PASS</p><pre>{
+  &quot;detail&quot;: [
+    {
+      &quot;type&quot;: &quot;int_parsing&quot;,
+      &quot;loc&quot;: [
+        &quot;path&quot;,
+        &quot;task_id&quot;
+      ],
+      &quot;msg&quot;: &quot;Input should be a valid integer, unable to parse string as an integer&quot;,
+      &quot;input&quot;: &quot;abc&quot;
+    }
+  ]
+}</pre></section></html>
